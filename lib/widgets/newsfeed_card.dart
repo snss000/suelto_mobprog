@@ -8,14 +8,17 @@ class NewsfeedCard extends StatelessWidget {
   final String postContent;
   final String date;
   final String? profileImage;
+  final String? postImage;
   final int? numOfLikes;
   final bool? hasImage;
+
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.profileImage,
+    this.postImage,
     this.numOfLikes,
     this.hasImage,
   });
@@ -84,8 +87,8 @@ class NewsfeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? const Image(image: AssetImage('assets/images/bod.jpg'))
+            hasImage == true && postImage != null
+                ? Image(image: AssetImage(postImage!))
                 : SizedBox.shrink(),
 
             Row(

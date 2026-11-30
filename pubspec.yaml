@@ -27,8 +27,10 @@ flutter:
     - family: Klavika
       fonts:
       - asset: assets/fonts/Klavika-Regular.ttf
-    - family: Klavika-Bold
-      fonts:
       - asset: assets/fonts/Klavika-Bold.ttf
+        weight: 700
+    - family: Frutiger
+      fonts:
+      - asset: assets/fonts/FrutigerLTStd-Roman.ttf
   uses-material-design: true
   
