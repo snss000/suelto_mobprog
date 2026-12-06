@@ -17,7 +17,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  final List<String> _titles = const ["Abyss", 'Notifications', 'Profile'];
+  final List<String> _titles = const [
+    "Abyss",
+    'Notifications',
+    'Stephanie Nicole Suelto',
+  ];
 
   @override
   Widget build(BuildContext context) {

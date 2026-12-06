@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:suelto_mobprog/widgets/notification_card.dart';
+import 'package:suelto_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -18,12 +18,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'Pura Melinkolya',
-      'post': 'i love you alive girl',
+      'post': 'dedma sa normie',
       'description': 'Liked your post • 3m ago',
     },
     {
       'name': 'Pura Melinkolya',
-      'post': 'suntukan sa ace hardware',
+      'post': '2027: lets meet up and Live',
       'description': 'Shared your post • 5m ago',
     },
     {
@@ -52,7 +52,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'description': 'Commented on your post • 41m ago',
     },
     {
-      'name': 'A Kind Face',
+      'name': 'Grouper',
       'post': 'need a miracle like Air',
       'description': 'Liked your post • 1h ago',
     },
@@ -78,8 +78,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'Summer Cif',
-      'post': 'suntukan sa ace hardware',
-      'description': 'Liked your comment • 4h ago',
+      'post': '2027: lets meet up and Live',
+      'description': 'Liked your post • 4h ago',
     },
     {
       'name': 'Julliana Dominique',
@@ -93,7 +93,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'Diesel Yo',
-      'post': 'suntukan sa ace hardware',
+      'post': '2027: lets meet up and Live',
       'description': 'Liked your post • 8h ago',
     },
     {
@@ -108,7 +108,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'Mai Rodil',
-      'post': 'akin ang 2027',
+      'post': '2027: lets meet up and Live',
       'description': 'Liked your post • 1d ago',
     },
   ];
@@ -123,7 +123,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,

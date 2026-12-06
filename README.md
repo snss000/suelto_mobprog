@@ -45,3 +45,29 @@ Challenges Encountered and How They Were Addressed
 + Custom Font 404 Errors: After configuring custom fonts (`Klavika` and `Frutiger`), Flutter Web threw 404 asset errors because the font weights were declared separately and cached from earlier builds. I grouped `Klavika-Regular.ttf` and `Klavika-Bold.ttf` (`weight: 700`) under a single `Klavika` family in `pubspec.yaml`, ran `flutter clean` followed by `flutter pub get`, and restarted the app to rebuild the font manifest.
 + PageView & Navigation Syncing: Adding the third `BottomNavigationBarItem` initially left the Profile icon pointing to the Notifications view because `PageView` only had two screens. Creating `profile_screen.dart` and adding `ProfileScreen()` to the `PageView` `children` list resolved the mismatch.
 + Package Import Mismatches: Copying starter widget structures introduced mismatched package import paths (`package:flutter/material.dart`). Standardizing imports to `package:material_ui/material_ui.dart` cleared all compilation errors.
+
+---
+
+# Lab Activity 3: Discussion
+
+Integrating Widgets into Another Screen
+
+To build the `ProfileScreen` efficiently without duplicating existing UI components, I modularized the widgets inside `lib/widgets/` and imported them across screens:
+
++ Reusing `PostCard` (formerly `NewsfeedCard`) for Profile Wall Posts: Instead of writing a separate card layout for profile posts, I imported `post_card.dart` into `profile_screen.dart` and reused `PostCard` inside the **Posts** tab to display my wall posts with the same styling, like counts, timestamps, and images.
++ Sharing `CustomText`, `CustomButton`, and `CustomInfo` Across Screens: I used `CustomText` for the profile name (`Stephanie Nicole Suelto`), follower/following counts, and About details, while `CustomButton` handled profile actions and `CustomInfo` (used in `notification_screen.dart`) maintained consistent info row formatting across the app.
++ Organizing Profile Sections with Tabs (`Posts`, `About`, `Photos`): Inside `profile_screen.dart`, I structured the profile layout into three dedicated tabs—reusing `PostCard` for the wall feed, displaying personal background details in the About tab, and rendering an image gallery in the Photos tab using `GridView`.
+
+Accomplishing the Enhancements
+
++ Profile Customization & Asset/Network Image Handling (Enhancement 1): I updated the profile name to Stephanie Nicole Suelto and updated `post_card.dart` and `notification_screen.dart` to detect whether an image path starts with `http://` or `https://` (`NetworkImage` / `Image.network`) or points to a local asset (`AssetImage` / `Image.asset`), falling back to a default icon or placeholder when the image value is empty or `null`.
++ Followers and Following Counts (Enhancement 2): I customized the follower and following counters on `profile_screen.dart` using styled `CustomText` widgets to reflect realistic profile metrics.
++ Profile Wall Posts (Enhancement 3): I reused `PostCard` (formerly `NewsfeedCard`) inside the Profile screen's Posts tab to render user-authored wall posts dynamically.
++ Personal About Tab (Enhancement 4): I created an About tab displaying personal details (education, course, location, and bio) formatted cleanly with icons and `CustomText`.
++ Photos Tab with `GridView` (Enhancement 5): I implemented the Photos tab using Flutter's `GridView` (`GridView.builder` / `GridView.count`) to arrange uploaded and tagged images in a responsive multi-column grid.
+
+Challenges Encountered and How They Were Addressed
+
++ Refactoring Widget Names (`NewsfeedCard` to `PostCard` & `NotificationWidget` to `CustomInfo`): Renaming the widget files in `lib/widgets/` initially broke imports and constructor references in `newsfeed_screen.dart` and `notification_screen.dart`, along with `Not a constant expression` errors when non-const widgets remained inside `const` lists. I updated the import paths, aligned the class names (`PostCard` and `CustomInfo`), and removed `const` from the parent widget lists.
++ Handling Both Asset and Network Images Without Errors: Passing an empty string or invalid URL caused image loading exceptions. I added conditional checks (`imagePath.startsWith('http')`) alongside empty/null checks and `errorBuilder` / fallback icons so both local assets and online URLs render safely.
++ Nested Scrolling Inside `ProfileScreen`: Placing a `ListView` (for `PostCard` wall posts) and a `GridView` (for the Photos tab) inside the main vertical `ProfileScreen` caused layout and unbounded height conflicts. I resolved this by configuring `shrinkWrap: true` and `physics: const NeverScrollableScrollPhysics()` on the nested lists/grids (or wrapping the screen in a `DefaultTabController` with `TabBarView`), allowing the entire profile page to scroll smoothly.

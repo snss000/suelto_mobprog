@@ -3,7 +3,7 @@ import 'package:suelto_mobprog/constant.dart';
 import 'package:suelto_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -12,7 +12,7 @@ class NewsfeedCard extends StatelessWidget {
   final int? numOfLikes;
   final bool? hasImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
