@@ -247,20 +247,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           name: 'Birthday',
           post: 'February 26, 2***',
           description: 'Young and Turnt',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          avatarImage: 'assets/icons/spfp.jpg',
+          date: 'December 5, 2026',
         ),
         CustomInfo(
           name: 'Education',
           post: 'Bachelor of Science in Information Technology',
           description: 'Studied at National University',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          avatarImage: 'assets/icons/spfp.jpg',
+          date: 'December 5, 2026',
         ),
         CustomInfo(
           name: 'Hobbies',
           post: 'Reading, Writing, Creating',
           description:
               'Passionate about exploring new ideas and expressing creativity through various mediums.',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          avatarImage: 'assets/icons/spfp.jpg',
+          date: 'December 5, 2026',
         ),
       ],
     );
